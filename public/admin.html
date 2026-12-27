@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GHOST LEGEND · Admin Control Panel</title>
+  <style>
+    :root{--bg:#090d16;--card:#101622;--line:#223047;--gold:#f59e0b;--txt:#f8fafc;--mut:#94a3b8;--ok:#34d399;--err:#f87171;--sky:#38bdf8}
+    *{box-sizing:border-box}
+    body{margin:0;padding:0 0 86px;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,sans-serif}
+    header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 14px;background:#0d1320;border-bottom:1px solid var(--line)}
+    .brand b{color:var(--gold);font-size:14px;display:block}
+    .brand small{color:var(--ok);font-size:11px}
+    .wrap{max-width:920px;margin:12px auto;padding:0 12px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .slot{background:#0b0f19;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+    .slot img{width:100%;height:110px;object-fit:cover;border-radius:10px;background:#111827;margin-bottom:8px;display:block}
+    .inp,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#090d16;color:#fff;font-size:13px}
+    .btn{border:none;border-radius:10px;padding:9px 12px;font-weight:800;font-size:12px;cursor:pointer;background:var(--gold);color:#090d16;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .btn.ok{background:var(--ok);color:#052e16}
+    .btn.sky{background:var(--sky);color:#082f49}
+    .btn.err{background:var(--err);color:#450a0a}
+    .btn.ghost{background:#1e293b;color:#fff;border:1px solid var(--line)}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #1a2436;flex-wrap:wrap}
+    .mut{color:var(--mut);font-size:12px}
+    .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(245,158,11,.15);color:var(--gold);font-weight:700}
+    nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(3,1fr);background:#0d1320;border-top:1px solid var(--line);padding:6px}
+    nav button{background:none;border:none;color:var(--mut);font-size:12px;font-weight:800;padding:9px 4px;border-radius:10px;cursor:pointer}
+    nav button.active{background:rgba(245,158,11,.16);color:var(--gold)}
+    .toast{position:fixed;top:64px;right:12px;z-index:100;background:#0f172a;border:1px solid var(--ok);color:var(--ok);padding:9px 13px;border-radius:10px;font-size:12px;font-weight:800;display:none}
+    @media(max-width:680px){.grid2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <b id="adminName">GHOST LEGEND · Admin Panel</b>
+      <small>All Edits &amp; Gallery Here · Player App Locked</small>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn ok" id="saveAllBtn" type="button">Save All</button>
+      <a class="btn ghost" href="/">View App</a>
+    </div>
+  </header>
+  <div id="toast" class="toast"></div>
+
+  <main class="wrap">
+    <section id="tab-media" class="panel">
+
+      <div class="card">
+        <b style="color:var(--gold)">App Logo &amp; Brand Name (গ্যালারি থেকে)</b>
+        <div class="slot" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <img id="prev_logo" src="" alt="" style="width:64px;height:64px;border-radius:14px;margin:0;object-fit:cover;display:none" />
+          <div style="flex:1;min-width:220px">
+            <input id="brandName" class="inp" placeholder="Brand Name (যেমন: /GHOST LEGEND)" style="margin-bottom:8px" />
+            <div style="display:flex;gap:6px">
+              <input id="logoImage" class="inp" placeholder="Logo Image URL" />
+              <label class="btn sky" style="white-space:nowrap">Gallery<input type="file" accept="image/*" hidden onchange="pickImg(this,'logo','logoImage','prev_logo')" /></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <b style="color:var(--gold)">Top Banner / WATCH NOW / Notices</b>
+        <div class="slot">
+          <img id="prev_hero" src="" alt="" onerror="this.style.display='none'" />
+          <div class="grid2">
+            <input id="heroTitle" class="inp" placeholder="Hero Title" />
+            <input id="watchUrl" class="inp" placeholder="WATCH NOW Link" />
+            <input id="heroSubtitle" class="inp" placeholder="Subtitle / Guide Text" />
+            <input id="noticeText" class="inp" placeholder="Notice Text" />
+            <input id="noticeCount" class="inp" type="number" placeholder="Notices Count" />
+            <div style="display:flex;gap:6px">
+              <input id="heroImage" class="inp" placeholder="Hero Image URL" />
+              <label class="btn sky" style="white-space:nowrap">Gallery<input type="file" accept="image/*" hidden onchange="pickImg(this,'hero','heroImage','prev_hero')" /></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <b style="color:var(--gold)">সব কার্ডের ফটো ও নাম (গ্যালারি থেকে)</b>
+        <div id="cardsEditor"></div>
+        <button class="btn ok" id="saveMediaBtn" style="margin-top:12px;width:100%" type="button">Save All Banners &amp; Cards</button>
+      </div>
+    </section>
+
+    <section id="tab-matches" class="panel" style="display:none">
+      <div class="card">
+        <b style="color:var(--gold)">Match Control</b>
+        <div class="grid2" style="margin-top:10px">
+          <input id="mTitle" class="inp" placeholder="ম্যাচের নাম" />
+          <select id="mMode" class="inp"><option value="BR">BR</option><option value="CS">CS</option><option value="LW">LW</option></select>
+          <input id="mFee" class="inp" type="number" placeholder="Entry Fee" value="20" />
+          <input id="mPrize" class="inp" type="number" placeholder="Prize Pool" value="500" />
+          <input id="mRoomId" class="inp" placeholder="Room ID" />
+          <input id="mRoomPass" class="inp" placeholder="Room Pass" />
+        </div>
+        <button class="btn ok" id="createMatchBtn" style="margin-top:10px;width:100%" type="button">+ Create &amp; Save Match</button>
+      </div>
+      <div class="card"><b>Matches List</b><div id="matchesList"></div></div>
+    </section>
+
+    <section id="tab-account" class="panel" style="display:none">
+      <div class="card">
+        <b style="color:var(--gold)">Pinned Username (No Password)</b>
+        <div class="grid2" style="margin-top:10px">
+          <input id="regUser" class="inp" placeholder="Username" />
+          <button class="btn ok" id="regBtn" type="button">Save &amp; Pin</button>
+        </div>
+        <div id="staffList" class="mut" style="margin-top:10px"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="nav">
+    <button class="active" data-t="tab-media">ব্যানার/ফটো</button>
+    <button data-t="tab-matches">ম্যাচ</button>
+    <button data-t="tab-account">অ্যাকাউন্ট</button>
+  </nav>
+
+  <script>
+    const PIN_KEY = "gl_pinned_admin_v1";
+    let CARDS = [];
+    function toast(msg, err) {
+      toastEl = document.getElementById("toast");
+      toastEl.textContent = msg;
+      toastEl.style.borderColor = err ? "var(--err)" : "var(--ok)";
+      toastEl.style.color = err ? "var(--err)" : "var(--ok)";
+      toastEl.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => toastEl.style.display = "none", 2200);
+    }
+    async function pickImg(input, slot, inputId, prevId) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const r = await fetch("/api/admin/upload-image", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ slot, dataUrl: reader.result }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.url) {
+          document.getElementById(inputId).value = j.url;
+          const p = document.getElementById(prevId);
+          if (p) { p.src = j.url; p.style.display = "block"; }
+          await saveMedia();
+          toast("গ্যালারি ছবি সেভ হয়েছে");
+        } else toast(j.message || "Upload failed", true);
+      };
+      reader.readAsDataURL(file);
+    }
+    function renderCardsEditor() {
+      cardsEditor.innerHTML = CARDS.map((c, i) => `
+        <div class="slot">
+          <img id="prev_c_${i}" src="${c.image || ""}" alt="" onerror="this.style.display='none'" />
+          <div class="grid2">
+            <input class="inp" id="ct_${i}" value="${c.title || ""}" placeholder="Card Title" />
+            <input class="inp" id="cs_${i}" value="${c.subtitle || ""}" placeholder="Subtitle" />
+            <div style="display:flex;gap:6px">
+              <input class="inp" id="ci_${i}" value="${c.image || ""}" placeholder="Image URL" />
+              <label class="btn sky" style="white-space:nowrap">Gallery<input type="file" accept="image/*" hidden onchange="pickImg(this,'card_${c.key}','ci_${i}','prev_c_${i}')" /></label>
+            </div>
+            <input class="inp" id="cl_${i}" value="${c.link || ""}" placeholder="Link (optional)" />
+          </div>
+        </div>`).join("");
+    }
+    async function loadMedia() {
+      const r = await fetch("/api/admin/banners").catch(() => null);
+      if (!r || !r.ok) return;
+      const j = await r.json().catch(() => ({}));
+      const b = j.banners || {};
+      brandName.value = b.brandName || "/GHOST LEGEND";
+      logoImage.value = b.logoImage || "";
+      if (b.logoImage) { prev_logo.src = b.logoImage; prev_logo.style.display = "block"; }
+      heroTitle.value = b.heroTitle || "";
+      heroSubtitle.value = b.heroSubtitle || "";
+      heroImage.value = b.heroImage || "";
+      watchUrl.value = b.watchUrl || "";
+      noticeText.value = b.noticeText || "";
+      noticeCount.value = b.noticeCount ?? 0;
+      if (b.heroImage) { prev_hero.src = b.heroImage; prev_hero.style.display = "block"; }
+      CARDS = b.cards || [];
+      renderCardsEditor();
+    }
+    async function saveMedia() {
+      const cards = CARDS.map((c, i) => ({
+        key: c.key, label: c.label,
+        title: document.getElementById("ct_" + i).value.trim(),
+        subtitle: document.getElementById("cs_" + i).value.trim(),
+        image: document.getElementById("ci_" + i).value.trim(),
+        link: document.getElementById("cl_" + i).value.trim()
+      }));
+      const r = await fetch("/api/admin/banners/save", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          brandName: brandName.value.trim(), logoImage: logoImage.value.trim(),
+          heroTitle: heroTitle.value.trim(), heroSubtitle: heroSubtitle.value.trim(),
+          heroImage: heroImage.value.trim(), watchUrl: watchUrl.value.trim(),
+          noticeText: noticeText.value.trim(), noticeCount: Number(noticeCount.value || 0), cards
+        })
+      });
+      const j = await r.json().catch(() => ({}));
+      toast(j.message || "Saved", !r.ok);
+    }
+    async function loadMatches() {
+      const r = await fetch("/api/admin/matches").catch(() => null);
+      if (!r || !r.ok) return;
+      const j = await r.json().catch(() => ({}));
+      const list = j.matches || [];
+      matchesList.innerHTML = list.length ? list.map(m => `
+        <div class="row">
+          <div><b>${m.title}</b> <span class="tag">${m.mode}</span> <span class="tag">${m.locked?"LOCKED":"OPEN"}</span>
+            <div class="mut">Fee ৳${m.entryFee} · Prize ৳${m.prizePool} · Room ${m.roomId||"-"}/${m.roomPass||"-"}</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn" onclick="editRoom('${m.id}')">Room</button>
+            <button class="btn ghost" onclick="ctrlMatch('${m.id}',{locked:${!m.locked}})">${m.locked?"Unlock":"Lock"}</button>
+            <button class="btn err" onclick="ctrlMatch('${m.id}',{action:'refund'})">Refund</button>
+            <button class="btn ghost" onclick="ctrlMatch('${m.id}',{action:'delete'})">Del</button>
+          </div>
+        </div>`).join("") : `<div class="mut">কোনো ম্যাচ নেই</div>`;
+    }
+    async function ctrlMatch(id, extra) {
+      const r = await fetch("/api/admin/matches/control", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ id, ...extra }) });
+      const j = await r.json().catch(() => ({}));
+      toast(j.message || "Updated", !r.ok);
+      loadMatches();
+    }
+    async function editRoom(id) {
+      const roomId = prompt("Room ID:"); if (roomId === null) return;
+      const roomPass = prompt("Room Pass:") ?? "";
+      ctrlMatch(id, { roomId, roomPass });
+    }
+    saveMediaBtn.onclick = saveMedia;
+    saveAllBtn.onclick = saveMedia;
+    createMatchBtn.onclick = async () => {
+      const r = await fetch("/api/admin/matches/create", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({
+        title: mTitle.value.trim(), mode: mMode.value, entryFee: Number(mFee.value||0), prizePool: Number(mPrize.value||0), roomId: mRoomId.value.trim(), roomPass: mRoomPass.value.trim()
+      })});
+      const j = await r.json().catch(() => ({}));
+      toast(j.message || "Saved", !r.ok);
+      mTitle.value = "";
+      loadMatches();
+    };
+    regBtn.onclick = async () => {
+      const u = regUser.value.trim(); if (!u) return;
+      const r = await fetch("/api/admin/register", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ username: u, role:"owner" }) });
+      if (r.ok) { localStorage.setItem(PIN_KEY, u); adminName.textContent = u; regUser.value = ""; toast("Pinned: " + u); }
+    };
+    document.querySelectorAll("#nav button").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#nav button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.querySelectorAll(".panel").forEach(p => p.style.display = "none");
+      document.getElementById(b.dataset.t).style.display = "block";
+    });
+    (async () => {
+      const p = localStorage.getItem(PIN_KEY);
+      if (p) adminName.textContent = p;
+      await loadMedia();
+      await loadMatches();
+    })();
+  </script>
+</body>
+</html>

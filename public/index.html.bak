@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>LIVE TOUR BD</title><style>
+body{background:#0c0d10;color:#f5f5f5;font-family:system-ui,sans-serif;margin:0;padding-bottom:80px}
+.hdr{display:flex;justify-content:space-between;padding:14px 16px;background:#14161c;border-bottom:1px solid #262933}
+.brand{color:#f5b301;font-weight:800;font-size:18px}
+.box{max-width:500px;margin:14px auto;padding:0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#161820;border:1px solid #2b2f3a;border-radius:12px;padding:14px;cursor:pointer}
+.card b{display:block;color:#fff;margin-bottom:4px}.card small{color:#f5b301}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}.sheet{background:#161820;border:1px solid #f5b30166;border-radius:14px;padding:16px;width:100%;max-width:420px}
+input,button{width:100%;padding:10px;border-radius:10px;border:1px solid #2b2f3a;margin-top:8px;font-size:14px}
+input{background:#0c0d10;color:#fff}.btn{background:#f5b301;color:#0c0d10;font-weight:800;border:none;cursor:pointer}
+.hidden{display:none}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#14161c;border-top:1px solid #262933;padding:12px 0}
+.nav div{color:#f5b301;font-weight:700;cursor:pointer}
+</style></head>
+<body>
+<div class="hdr"><span class="brand">LIVE TOUR BD</span><span onclick="tab('wallet')">৳ 0</span></div>
+<div class="box">
+  <div id="home"><div class="grid" id="list">লোড হচ্ছে...</div></div>
+  <div id="wallet" class="card hidden"><h3>ওয়ালেট</h3><p>বিকাশ / নগদ / রকেট — মিনিমাম ৳১০</p></div>
+  <div id="profile" class="card hidden">
+  <h3>LEGEND TOUR অ্যাকাউন্ট</h3>
+  <div id="authBox">
+    <input id="aName" placeholder="নাম (সাইন-আপের জন্য)"/>
+    <input id="aEmail" placeholder="ইমেইল"/>
+    <input id="aPass" type="password" placeholder="পাসওয়ার্ড"/>
+    <button class="btn" onclick="auth('/login')">লগইন</button>
+    <button onclick="auth('/register')" style="background:#262933;color:#fff">সাইন-আপ</button>
+    <p id="aMsg" style="font-size:13px"></p>
+  </div>
+  <div id="userBox" class="hidden">
+    <p id="uInfo"></p>
+    <button onclick="logout()" style="background:#262933;color:#fff">লগআউট</button>
+  </div>
+</div>
+</div>
+<div class="modal" id="m"><div class="sheet">
+  <h3 id="mTitle" style="color:#f5b301"></h3>
+  <input id="uid" placeholder="Free Fire UID"/>
+  <input id="ign" placeholder="ইন-গেম নাম (IGN)"/>
+  <button class="btn" onclick="joinMatch()">জয়েন কনফার্ম করুন</button>
+  <button onclick="closeM()" style="background:#262933;color:#fff">বাতিল</button>
+  <p id="mMsg" style="font-size:13px;margin-top:8px"></p>
+</div></div>
+<div class="nav"><div onclick="tab('home')">খেলুন</div><div onclick="tab('wallet')">ওয়ালেট</div><div onclick="tab('profile')">প্রোফাইল</div></div>
+<script>
+let cur='';
+const tab=t=>['home','wallet','profile'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==t));
+const openM=k=>{cur=k;mTitle.innerText=k+' — জয়েন';mMsg.innerText='';m.classList.add('open')};
+const closeM=()=>m.classList.remove('open');
+async function joinMatch(){
+  const r=await fetch('/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tournament:cur,uid:uid.value,ign:ign.value})}).catch(()=>null);
+  mMsg.innerText=r&&r.ok?'রিকোয়েস্ট পাঠানো হয়েছে!':'/join রাউট পরে index.js-এ যুক্ত করতে হবে।';
+}
+fetch('/tournaments').then(r=>r.json()).then(j=>{const d=j.data||{};list.innerHTML=Object.keys(d).map(k=>`<div class="card" onclick="openM('${d[k].title||k}')"><b>${d[k].title||k}</b><small>${d[k].entry_type||'free'} • ${d[k].status||''}</small></div>`).join('')});
+
+let currentUser = JSON.parse(localStorage.getItem("lt_user") || "null");
+function renderAuth(){
+  if(currentUser){ authBox.classList.add("hidden"); userBox.classList.remove("hidden"); uInfo.innerText = currentUser.name + " (" + currentUser.email + ")"; }
+  else { authBox.classList.remove("hidden"); userBox.classList.add("hidden"); }
+}
+async function auth(path){
+  const r = await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:aName.value,email:aEmail.value,password:aPass.value})});
+  const j = await r.json();
+  if(j.status==="success"){ currentUser=j.user; localStorage.setItem("lt_user",JSON.stringify(currentUser)); renderAuth(); }
+  else { aMsg.innerText = j.message || "ব্যর্থ হয়েছে"; }
+}
+function logout(){ localStorage.removeItem("lt_user"); currentUser=null; renderAuth(); }
+renderAuth();
+
+</script></body></html>

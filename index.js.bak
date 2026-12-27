@@ -1,0 +1,94 @@
+const express = require("express");
+const { db } = require("./firebase");
+const { ref, get, set } = require("firebase/database");
+
+const app = express();
+app.use(express.json());
+app.use(express.static("public"));
+
+app.get("/", (req, res) => {
+  res.send("Free Fire Tournament App Server Running!");
+});
+
+app.get("/status", (req, res) => {
+  res.json({
+    status: "success",
+    message: "Server is working"
+  });
+});
+
+app.get("/tournaments", async (req, res) => {
+  try {
+    const snap = await get(ref(db, "tournaments"));
+    res.json({
+      status: "success",
+      data: snap.val() || {}
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+const PORT = 3000;
+
+app.post("/join", async (req, res) => {
+  const { tournament, uid, ign } = req.body || {};
+  if (!tournament || !uid || !ign) return res.status(400).json({ status: "error", message: "সব তথ্য দিন" });
+  try {
+    const newRef = push(ref(db, "joins"));
+    await set(newRef, { app: "LEGEND TOUR", tournament, uid: String(uid).trim(), ign: String(ign).trim(), player: "hasan7578", ltb_id: "#39437", createdAt: Date.now() });
+    const ref = { key: newRef.key };
+    return res.json({ status: "success", id: ref.key });
+  } catch (e) {
+    return res.status(500).json({ status: "error", message: "সেভ করা যায়নি" });
+  }
+});
+
+
+app.post("/register", async (req, res) => {
+  const { name, email, password } = req.body || {};
+  if (!name || !email || !password) {
+    return res.status(400).json({ status: "error", message: "সব ঘর পূরণ করুন" });
+  }
+  try {
+    const key = String(email).trim().toLowerCase().replace(/[.@#$\[\]]/g, "_");
+    const existing = await get(ref(db, "users/" + key));
+    if (existing.exists()) {
+      return res.status(409).json({ status: "error", message: "এই ইমেইলে আগেই অ্যাকাউন্ট আছে" });
+    }
+    const user = {
+      name: String(name).trim(),
+      email: String(email).trim().toLowerCase(),
+      password: String(password),
+      balance: 0,
+      createdAt: Date.now()
+    };
+    await set(ref(db, "users/" + key), user);
+    return res.json({ status: "success", user: { id: key, name: user.name, email: user.email, balance: 0 } });
+  } catch (e) { console.error("REG_ERR:", e); return res.status(500).json({ status: "error", message: e.message || "রেজিস্টার করা যায়নি" }); }
+});
+
+app.post("/login", async (req, res) => {
+  const { email, password } = req.body || {};
+  if (!email || !password) {
+    return res.status(400).json({ status: "error", message: "ইমেইল ও পাসওয়ার্ড দিন" });
+  }
+  try {
+    const key = String(email).trim().toLowerCase().replace(/[.@#$\[\]]/g, "_");
+    const snap = await get(ref(db, "users/" + key));
+    if (!snap.exists()) {
+      return res.status(404).json({ status: "error", message: "অ্যাকাউন্ট পাওয়া যায়নি" });
+    }
+    const u = snap.val();
+    if (u.password !== String(password)) {
+      return res.status(401).json({ status: "error", message: "পাসওয়ার্ড ভুল" });
+    }
+    return res.json({ status: "success", user: { id: key, name: u.name, email: u.email, balance: u.balance || 0 } });
+  } catch (e) {
+    return res.status(500).json({ status: "error", message: "লগইন করা যায়নি" });
+  }
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
+});

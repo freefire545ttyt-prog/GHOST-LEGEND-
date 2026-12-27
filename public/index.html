@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GHOST LEGEND - Free Fire Tournament App</title>
+  <meta name="description" content="GHOST LEGEND Free Fire Tournament - BR, CS, Lone Wolf matches, live room updates, and wallet." />
+  <meta property="og:title" content="GHOST LEGEND - Free Fire Tournament" />
+  <meta property="og:description" content="Join Free Fire tournaments, check room ID/password, and manage wallet." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root{--bg:#090d16;--card:#101622;--line:#223047;--gold:#f59e0b;--txt:#f8fafc;--mut:#94a3b8}
+    *{box-sizing:border-box}
+    body{margin:0;padding:0 0 112px;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,sans-serif}
+    .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#0d1320;border-bottom:1px solid var(--line)}
+    .pill{background:#151d2e;border:1px solid var(--line);color:var(--txt);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
+    .brand{font-weight:800;font-size:14px}
+    .wrap{max-width:560px;margin:0 auto;padding:12px}
+    .hero{position:relative;border:1px solid rgba(245,158,11,.45);border-radius:16px;padding:18px;background:linear-gradient(135deg,#12233b,#0a101d);overflow:hidden;min-height:150px}
+    .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;display:none}
+    .hero .inner{position:relative;z-index:2}
+    .hero h2{margin:0 0 8px;color:var(--gold);font-size:18px}
+    .hero p{margin:0 0 14px;font-size:13px;color:#e2e8f0}
+    .watch-btn{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#090d16;font-weight:900;font-size:12px;padding:9px 14px;border-radius:10px;text-decoration:none}
+    .sec-title{text-align:center;color:#64748b;font-size:13px;font-weight:700;margin:16px 0 10px}
+    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .mcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:168px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
+    .mcard.wide{grid-column:1 / -1;max-width:274px;width:100%}
+    .mcard img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;display:none}
+    .mcard .grad{position:relative;z-index:2;padding:12px;text-align:center;background:linear-gradient(to top,rgba(9,13,22,.96),rgba(9,13,22,.25),transparent)}
+    .mcard b{display:block;font-size:15px}
+    .mcard small{color:var(--mut);font-size:12px}
+    .hubbar{position:fixed;left:0;right:0;bottom:54px;z-index:45;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0e1524;border-top:1px solid var(--line);font-size:12px}
+    .notice-badge{background:#1e293b;border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-weight:700;cursor:pointer}
+    .bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:#090d16;border-top:1px solid var(--line);padding:6px 4px}
+    .bnav button{background:none;border:none;color:#94a3b8;font-size:12px;font-weight:800;padding:8px 4px;cursor:pointer}
+    .bnav button.active{color:var(--gold)}
+    .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:14px}
+    .modal.open{display:flex}
+    .sheet{width:100%;max-width:440px;background:#111827;border:1px solid var(--line);border-radius:16px;padding:14px;max-height:80vh;overflow:auto}
+    .btn{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:none;background:#1e293b;color:#fff;font-weight:800;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="pill" onclick="location.reload()" type="button">← খেলায় ফিরুন</button>
+    <div class="brand" style="display:flex;align-items:center;gap:6px"><img id="appLogo" src="" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;display:none" /><span id="brandText">/GHOST LEGEND</span></div>
+    <a class="pill" href="/admin.html">Admin</a>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <img class="bg" id="heroBg" src="" alt="" />
+      <div class="inner">
+        <h2 id="heroTitle">/GHOST LEGEND</h2>
+        <p id="heroSub">১. কীভাবে টাকা অ্যাড করবে? ২. কীভাবে জয়েন করবে? ৩. কীভাবে উইথড্র দিবে?</p>
+        <a class="watch-btn" id="watchBtn" href="#">▶ WATCH NOW</a>
+      </div>
+    </section>
+
+    <div class="sec-title">BR Match</div>
+    <div class="grid2">
+      <div class="mcard" onclick="openMatchesModal('BR')"><img class="cover" id="img_0" src="" alt="" /><div class="grad"><b id="t_0">বিআর সোলো</b><small id="s_0">2 matches</small></div></div>
+      <div class="mcard" onclick="openMatchesModal('BR')"><img class="cover" id="img_1" src="" alt="" /><div class="grad"><b id="t_1">বিআর ডুও</b><small id="s_1">1 matches</small></div></div>
+    </div>
+
+    <div class="sec-title">স্কোয়াড ম্যাচ</div>
+    <div class="grid2">
+      <div class="mcard" onclick="openMatchesModal('CS')"><img class="cover" id="img_2" src="" alt="" /><div class="grad"><b id="t_2">বিআর ই-স্পোর্টস প্রো লিগ</b><small id="s_2">0 matches</small></div></div>
+      <div class="mcard" onclick="openMatchesModal('CS')"><img class="cover" id="img_3" src="" alt="" /><div class="grad"><b id="t_3">ক্ল্যাশ স্কোয়াড</b><small id="s_3">1 matches</small></div></div>
+    </div>
+
+    <div class="sec-title">লোন উলফ</div>
+    <div class="grid2">
+      <div class="mcard wide" onclick="openMatchesModal('LW')"><img class="cover" id="img_4" src="" alt="" /><div class="grad"><b id="t_4">লোন উলফ</b><small id="s_4">0 matches</small></div></div>
+    </div>
+  </main>
+
+  <div class="hubbar">
+    <span>GHOST LEGEND Wallet &amp; Hub</span>
+    <span class="notice-badge" id="noticeBadge" onclick="openNoticeModal()">Notices: 0</span>
+  </div>
+
+  <nav class="bnav">
+    <button onclick="openMatchesModal()">রেজাল্ট</button>
+    <button class="active" onclick="location.href='/'">খেলুন</button>
+    <button onclick="openMatchesModal()">আমার ম্যাচ</button>
+    <button onclick="location.href='/admin.html'">প্রোফাইল</button>
+  </nav>
+
+  <div class="modal" id="infoModal">
+    <div class="sheet">
+      <b id="modalTitle" style="color:var(--gold)">ম্যাচসমূহ</b>
+      <div id="modalBody" style="margin-top:8px;font-size:13px"></div>
+      <button class="btn" onclick="infoModal.classList.remove('open')" type="button">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <script>
+    let B = { noticeText: "" };
+    (async function(){
+      const r = await fetch("/api/banners").catch(() => null);
+      if (r && r.ok) {
+        const j = await r.json().catch(() => ({}));
+        const b = j.banners || {};
+        B = b;
+        if (b.brandName) brandText.textContent = b.brandName;
+        if (b.logoImage) {
+          appLogo.src = b.logoImage;
+          appLogo.style.display = "inline-block";
+          let icon = document.querySelector("link[rel~='icon']");
+          if (!icon) { icon = document.createElement("link"); icon.rel = "icon"; document.head.appendChild(icon); }
+          icon.href = b.logoImage;
+        }
+        if (b.heroTitle) heroTitle.textContent = b.heroTitle;
+        if (b.heroSubtitle) heroSub.textContent = b.heroSubtitle;
+        if (b.heroImage) { heroBg.src = b.heroImage; heroBg.style.display = "block"; }
+        if (b.watchUrl) watchBtn.href = b.watchUrl;
+        noticeBadge.textContent = "Notices: " + (b.noticeCount || 0);
+        (b.cards || []).forEach((c, i) => {
+          const t = document.getElementById("t_" + i), s = document.getElementById("s_" + i), im = document.getElementById("img_" + i);
+          if (t && c.title) t.textContent = c.title;
+          if (s && c.subtitle) s.textContent = c.subtitle;
+          if (im && c.image) { im.src = c.image; im.style.display = "block"; }
+        });
+      }
+    })();
+
+    async function openMatchesModal(mode) {
+      const r = await fetch("/api/admin/matches").catch(() => null);
+      const j = r && r.ok ? await r.json().catch(() => ({})) : {};
+      let list = j.matches || [];
+      if (mode) list = list.filter(m => m.mode === mode);
+      modalTitle.textContent = mode ? (mode + " ম্যাচসমূহ") : "সব ম্যাচ";
+      modalBody.innerHTML = list.length
+        ? list.map(m => `<div style="padding:8px 0;border-bottom:1px solid #1f2937"><b>${m.title}</b> <span style="color:#fbbf24">${m.mode}</span><div style="color:#94a3b8;font-size:12px">Fee ৳${m.entryFee} · Prize ৳${m.prizePool} · Room ${m.roomId || "-"}/${m.roomPass || "-"}</div></div>`).join("")
+        : `<div style="color:#94a3b8">এই মুহূর্তে কোনো ম্যাচ নেই।</div>`;
+      infoModal.classList.add("open");
+    }
+
+    function openNoticeModal() {
+      modalTitle.textContent = "নোটিস";
+      modalBody.innerHTML = `<div style="color:#e2e8f0">${B.noticeText || "নতুন কোনো নোটিস নেই।"}</div>`;
+      infoModal.classList.add("open");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1326"/>
+      <stop offset="52%" stop-color="#17120c"/>
+      <stop offset="100%" stop-color="#2b1707"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="55%" stop-color="#f5b400"/>
+      <stop offset="100%" stop-color="#9a5b08"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="22" fill="url(#bg)"/>
+  <circle cx="120" cy="70" r="130" fill="#0ea5e9" opacity="0.14"/>
+  <circle cx="530" cy="290" r="150" fill="#f59e0b" opacity="0.16"/>
+  <path d="M320 42 L416 86 L396 206 L320 256 L244 206 L224 86 Z" fill="#12151f" stroke="url(#gold)" stroke-width="7"/>
+  <circle cx="320" cy="122" r="24" fill="url(#gold)"/>
+  <path d="M276 196 Q320 152 364 196 L354 226 L286 226 Z" fill="url(#gold)"/>
+  <text x="320" y="314" text-anchor="middle" fill="url(#cyan)" font-family="Arial Black,Impact,sans-serif" font-size="56" font-weight="900" letter-spacing="3">BR SOLO</text>
+  <rect x="208" y="328" width="224" height="6" rx="3" fill="url(#gold)"/>
+</svg>

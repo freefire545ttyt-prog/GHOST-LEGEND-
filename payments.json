@@ -1,0 +1,14 @@
+{
+  "depositMethods": [
+    { "id": "bkash", "name": "bKash", "type": "Send Money", "number": "01616815511", "min": 20, "max": 25000, "enabled": true },
+    { "id": "nagad", "name": "Nagad", "type": "Send Money", "number": "01616815511", "min": 20, "max": 25000, "enabled": true },
+    { "id": "rocket", "name": "Rocket", "type": "Send Money", "number": "01616815511", "min": 20, "max": 25000, "enabled": true },
+    { "id": "upay", "name": "Upay", "type": "Send Money", "number": "01616815511", "min": 20, "max": 25000, "enabled": true }
+  ],
+  "withdrawMethods": [
+    { "id": "bkash", "name": "bKash", "type": "Personal / Agent", "min": 50, "max": 25000, "enabled": true },
+    { "id": "nagad", "name": "Nagad", "type": "Personal / Agent", "min": 50, "max": 25000, "enabled": true },
+    { "id": "rocket", "name": "Rocket", "type": "Personal / Agent", "min": 50, "max": 25000, "enabled": true },
+    { "id": "upay", "name": "Upay", "type": "Personal / Agent", "min": 50, "max": 25000, "enabled": true }
+  ]
+}

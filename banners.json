@@ -1,0 +1,72 @@
+{
+  "heroTitle": "",
+  "heroSubtitle": "",
+  "heroImage": "/uploads/hero_1798345357307.png",
+  "heroLink": "/?adminEdit=1",
+  "brandName": "/GHOST LEGEND",
+  "logoImage": "/uploads/logo_1798346808105.png",
+  "watchText": "WATCH NOW",
+  "watchUrl": "",
+  "noticeCount": 0,
+  "noticeText": "",
+  "cards": [
+    {
+      "key": "br_solo",
+      "label": "BR Solo",
+      "title": "বিআর সোলো",
+      "subtitle": "2 matches",
+      "image": "/uploads/card_br_solo_1798345969534.png",
+      "link": ""
+    },
+    {
+      "key": "br_duo",
+      "label": "BR Duo",
+      "title": "বিআর ডুও",
+      "subtitle": "2 matches",
+      "image": "/uploads/app_1798346204883.png",
+      "link": ""
+    },
+    {
+      "key": "br_pro",
+      "label": "BR Esports Pro",
+      "title": "বিআর ই-স্পোর্টস প্রো লিগ",
+      "subtitle": "0 matches",
+      "image": "/uploads/card_br_pro_1798346399604.png",
+      "link": ""
+    },
+    {
+      "key": "cs",
+      "label": "Clash Squad",
+      "title": "ক্ল্যাশ স্কোয়াড",
+      "subtitle": "1 matches",
+      "image": "",
+      "link": ""
+    },
+    {
+      "key": "lw",
+      "label": "Lone Wolf",
+      "title": "লোন উলফ",
+      "subtitle": "0 matches",
+      "image": "/uploads/card_lw_1798346434031.png",
+      "link": ""
+    }
+  ],
+  "modes": {
+    "BR": {
+      "title": "বিআর সোলো",
+      "image": "/uploads/card_br_solo_1798345969534.png",
+      "note": "Solo / Squad"
+    },
+    "CS": {
+      "title": "ক্ল্যাশ স্কোয়াড",
+      "image": "",
+      "note": "4v4 Custom"
+    },
+    "LW": {
+      "title": "লোন উলফ",
+      "image": "",
+      "note": "1v1 / 2v2"
+    }
+  },
+  "updatedAt": "2026-12-27T04:46:50.320Z"
+}

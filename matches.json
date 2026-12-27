@@ -1,0 +1,14 @@
+[
+  {
+    "id": "m_1798325489190",
+    "title": "Test Match",
+    "mode": "BR",
+    "entryFee": 20,
+    "prizePool": 500,
+    "roomId": "123",
+    "roomPass": "456",
+    "locked": false,
+    "joined": [],
+    "createdAt": "2026-12-26T22:51:29.190Z"
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "br_solo": {
+    "short": "BR SOLO",
+    "title": "বিআর সোলো",
+    "matches_label": "15 matches",
+    "group": "br",
+    "image": "/images/br_solo.svg",
+    "items": [
+      {
+        "code": "#12768",
+        "title": "BR solo match || Regular || কাস্টমে বাহিরের প্লেয়ার ইনভাইট দিবেননা",
+        "time_label": "27 Dec 2026 10:00 AM",
+        "start_ts": 1798344000000,
+        "fee": "10 TK",
+        "prize": "405 TK",
+        "per_kill": "6 TK",
+        "mode_type": "একক",
+        "map": "Bermuda",
+        "version": "TPP",
+        "joined_count": 3,
+        "max_slots": 48,
+        "prize_details": "Booyah: 150 TK | 2nd: 90 TK | 3rd: 60 TK | Per Kill: 6 TK"
+      },
+      {
+        "code": "#12769",
+        "title": "BR solo match || Regular || কাস্টমে বাহিরের প্লেয়ার ইনভাইট দিবেননা",
+        "time_label": "27 Dec 2026 11:00 AM",
+        "start_ts": 1798347600000,
+        "fee": "10 TK",
+        "prize": "405 TK",
+        "per_kill": "6 TK",
+        "mode_type": "একক",
+        "map": "Bermuda",
+        "version": "TPP",
+        "joined_count": 2,
+        "max_slots": 48,
+        "prize_details": "Booyah: 150 TK | 2nd: 90 TK | 3rd: 60 TK | Per Kill: 6 TK"
+      }
+    ]
+  },
+  "br_duo": {
+    "short": "BR DUO",
+    "title": "বিআর ডুও",
+    "matches_label": "9 matches",
+    "group": "br",
+    "image": "/images/br_duo.jpg",
+    "items": [
+      {
+        "code": "#12801",
+        "title": "BR duo match || Regular || টিমমেট ছাড়া এন্ট্রি নিষিদ্ধ",
+        "time_label": "27 Dec 2026 02:00 PM",
+        "start_ts": 1798358400000,
+        "fee": "20 TK",
+        "prize": "800 TK",
+        "per_kill": "10 TK",
+        "mode_type": "ডুও",
+        "map": "Purgatory",
+        "version": "TPP",
+        "joined_count": 6,
+        "max_slots": 48,
+        "prize_details": "Booyah: 300 TK | 2nd: 180 TK | 3rd: 120 TK | Per Kill: 10 TK"
+      }
+    ]
+  },
+  "br_pro": {
+    "short": "BR PRO LEAGUE",
+    "title": "বিআর ই-স্পোর্টস প্রো লিগ",
+    "matches_label": "No matches",
+    "group": "squad",
+    "image": "/images/br_pro.jpg",
+    "items": []
+  },
+  "clash_squad": {
+    "short": "CLASH SQUAD",
+    "title": "ক্ল্যাশ স্কোয়াড",
+    "matches_label": "11 matches",
+    "group": "squad",
+    "image": "/images/clash_squad.svg",
+    "items": [
+      {
+        "code": "#12910",
+        "title": "CS match || Limited Ammo || রুলস মেনে খেলুন",
+        "time_label": "27 Dec 2026 06:00 PM",
+        "start_ts": 1798372800000,
+        "fee": "30 TK",
+        "prize": "120 TK",
+        "per_kill": "0 TK",
+        "mode_type": "স্কোয়াড",
+        "map": "Bermuda",
+        "version": "TPP",
+        "joined_count": 4,
+        "max_slots": 8,
+        "prize_details": "Winner: 120 TK"
+      }
+    ]
+  },
+  "lone_wolf": {
+    "short": "LONE WOLF",
+    "title": "লোন উলফ",
+    "matches_label": "Open",
+    "group": "lone",
+    "image": "/images/logo.svg",
+    "items": []
+  }
+}

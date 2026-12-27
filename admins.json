@@ -1,0 +1,45 @@
+[
+  {
+    "id": "adm_1798325075672",
+    "username": "yuh6hbyyh",
+    "role": "owner",
+    "passHash": "5bbc57bcea9e262af6082db4032fb7cd5305638a3043143ced9e2b4a79805cdd",
+    "passwordless": false,
+    "active": true,
+    "createdAt": "2026-12-26T22:44:35.747Z"
+  },
+  {
+    "id": "adm_1798325086376",
+    "username": "malik",
+    "role": "owner",
+    "passHash": "5bbc57bcea9e262af6082db4032fb7cd5305638a3043143ced9e2b4a79805cdd",
+    "passwordless": false,
+    "active": true,
+    "createdAt": "2026-12-26T22:44:46.443Z"
+  },
+  {
+    "id": "adm_1798325427224",
+    "username": "manik",
+    "role": "owner",
+    "passHash": "5bbc57bcea9e262af6082db4032fb7cd5305638a3043143ced9e2b4a79805cdd",
+    "passwordless": false,
+    "active": true,
+    "createdAt": "2026-12-26T22:50:27.320Z"
+  },
+  {
+    "id": "adm_1798325597509",
+    "username": "ghost_owner",
+    "role": "owner",
+    "passwordless": true,
+    "active": true,
+    "createdAt": "2026-12-26T22:53:17.509Z"
+  },
+  {
+    "id": "adm_1798325671272",
+    "username": "mdshahin016136096gmail.com",
+    "role": "owner",
+    "passwordless": true,
+    "active": true,
+    "createdAt": "2026-12-26T22:54:31.272Z"
+  }
+]

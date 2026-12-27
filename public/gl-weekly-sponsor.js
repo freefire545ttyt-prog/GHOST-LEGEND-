@@ -1,0 +1,17 @@
+(function(){if(window.__GL_WS_CARD)return;window.__GL_WS_CARD=1;
+const css=document.createElement("style");
+css.textContent="#glWsCard{max-width:960px;margin:14px auto;padding:16px;border-radius:18px;background:linear-gradient(135deg,#121626,#1b1729);border:1px solid rgba(251,191,36,.35);color:#f8fafc;font-family:system-ui,sans-serif;box-shadow:0 14px 32px rgba(0,0,0,.35)}.gl-ws-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:center}.gl-ws-champ{display:flex;gap:12px;align-items:center;background:rgba(10,14,24,.7);border:1px solid #27324a;border-radius:14px;padding:12px}.gl-ws-av{width:76px;height:76px;border-radius:16px;object-fit:cover;border:2px solid #fbbf24;background:#0b0f19;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fbbf24;flex-shrink:0}.gl-ws-amt{color:#34d399;font-size:18px;font-weight:900;margin-top:4px}.gl-ws-sp{background:rgba(251,191,36,.08);border:1px dashed rgba(251,191,36,.5);border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.gl-ws-btn{display:inline-block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#090d16;font-weight:900;padding:9px 12px;border-radius:10px;font-size:13px}@media(max-width:700px){.gl-ws-grid{grid-template-columns:1fr}}";
+document.head.appendChild(css);
+const el=document.createElement("section");el.id="glWsCard";el.innerHTML="<div style=display:flex;justify-content:space-between;align-items:center;margin-bottom:10px><b id=glWsTitle style=color:#fbbf24;font-size:15px>Weekly Top Earner</b><span id=glWsSub style=font-size:12px;color:#94a3b8>গত ৭ দিনের সেরা ইনকামকারী</span></div><div class=gl-ws-grid><div class=gl-ws-champ id=glWsChamp></div><div class=gl-ws-sp id=glWsSp></div></div>";
+const target=document.getElementById("glPrizeBoard")||document.getElementById("glLbPro");
+if(target&&target.parentNode)target.parentNode.insertBefore(el,target);else document.body.appendChild(el);
+const fmt=n=>"৳"+Number(n||0).toLocaleString("en-US");
+async function load(){try{const r=await fetch("/api/weekly-sponsor");const d=await r.json();const s=d.spotlight||{};
+document.getElementById("glWsTitle").textContent=s.title||"Weekly Top Earner";
+document.getElementById("glWsSub").textContent=s.subtitle||"গত ৭ দিনের সেরা ইনকামকারী";
+const name=s.playerName||"এখনো নির্ধারিত হয়নি";
+const init=(name[0]||"G").toUpperCase();
+const imgHtml=s.photoUrl?"<img class=gl-ws-av src=\""+s.photoUrl+"\" alt=\"Winner\">":"<div class=gl-ws-av>"+init+"</div>";
+document.getElementById("glWsChamp").innerHTML=imgHtml+"<div><div style=font-size:11px;color:#fbbf24;font-weight:800>WEEKLY CHAMPION</div><div style=font-size:16px;font-weight:900;margin-top:2px>"+name+"</div><div style=font-size:12px;color:#94a3b8>UID: "+(s.playerUid||"-")+"</div><div class=gl-ws-amt>"+fmt(s.weeklyEarned)+"</div></div>";
+const linkBtn=s.sponsorUrl?"<a class=gl-ws-btn target=\"_blank\" rel=\"noopener\" href=\""+s.sponsorUrl+"\">"+(s.sponsorCta||"Visit Platform")+"</a>":"<span style=font-size:12px;color:#94a3b8>লিংক সেট করা নেই</span>";
+document.getElementById("glWsSp").innerHTML="<div><div style=font-size:11px;color:#fbbf24;font-weight:800>"+(s.sponsorTag||"SPONSOR")+"</div><div style=font-size:15px;font-weight:800;margin-top:3px>"+(s.sponsorName||"Featured Platform")+"</div></div>"+linkBtn}catch(_){}}load()})()

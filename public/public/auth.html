@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GHOST-LEGEND - লগইন ও রেজিস্টার</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tabs button {
+      flex: 1;
+      padding: 10px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #334155;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    .tabs button.active {
+      background: #2563eb;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 11px;
+      border: 0;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #authMsg {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 14px;
+      color: #fde047;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tabs">
+      <button type="button" id="tabLogin" class="active">লগইন</button>
+      <button type="button" id="tabRegister">রেজিস্টার</button>
+    </div>
+
+    <form id="authForm">
+      <input id="authName" type="text" placeholder="নাম (রেজিস্টারের জন্য)" style="display:none;" />
+      <input id="authUser" type="text" placeholder="ইউজারনেম" required />
+      <input id="authPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" required />
+      <button type="submit" id="authSubmit" class="submit-btn">লগইন করুন</button>
+    </form>
+
+    <p id="authMsg"></p>
+  </div>
+
+  <script>
+    (() => {
+      let mode = "login";
+      const tabLogin = document.getElementById("tabLogin");
+      const tabRegister = document.getElementById("tabRegister");
+      const nameEl = document.getElementById("authName");
+      const userEl = document.getElementById("authUser");
+      const passEl = document.getElementById("authPass");
+      const submitEl = document.getElementById("authSubmit");
+      const msgEl = document.getElementById("authMsg");
+
+      function setMode(next) {
+        mode = next;
+        tabLogin.classList.toggle("active", mode === "login");
+        tabRegister.classList.toggle("active", mode === "register");
+        nameEl.style.display = mode === "register" ? "block" : "none";
+        submitEl.textContent = mode === "register" ? "অ্যাকাউন্ট তৈরি করুন" : "লগইন করুন";
+        msgEl.textContent = "";
+      }
+
+      tabLogin.onclick = () => setMode("login");
+      tabRegister.onclick = () => setMode("register");
+
+      document.getElementById("authForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        msgEl.textContent = "অপেক্ষা করুন...";
+
+        const endpoint = mode === "register" ? "/api/auth/register" : "/api/auth/login";
+        const payload = {
+          username: userEl.value.trim(),
+          password: passEl.value,
+        };
+        if (mode === "register") payload.name = nameEl.value.trim();
+
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const raw = await res.text();
+          let data = {};
+          try { data = JSON.parse(raw); } catch (_) {}
+
+          if (!res.ok) {
+            msgEl.textContent = data.error || `এরর (${res.status})`;
+            return;
+          }
+
+          localStorage.setItem("gl_token", data.token || "");
+          msgEl.textContent = `সফল: ${data.user?.name || data.user?.username} (${data.user?.role || "user"})`;
+        } catch (_) {
+          msgEl.textContent = "সার্ভারে সংযোগ করা যাচ্ছে না";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

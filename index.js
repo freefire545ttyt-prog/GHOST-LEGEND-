@@ -442,6 +442,8 @@ app.post("/api/wallet/request", (req, res) => {
   res.json({ status: "success", message: "রিকোয়েস্ট জমা হয়েছে (Pending)", user: glSanitize(u) });
 });
 /* GL_AUTH_END */
+const authRoutes = require("./routes/auth");
+app.use("/api/auth", authRoutes);
 
 
 

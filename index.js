@@ -475,4 +475,9 @@ const ADMIN_PASS=process.env.ADMIN_PASS||"";
 app.use(["/admin.html","/api/admin"],(req,res,next)=>{if(!ADMIN_PASS)return next();const h=String(req.headers.authorization||"");if(h.startsWith("Basic ")){const[u,p]=Buffer.from(h.slice(6),"base64").toString("utf8").split(":");if(u===ADMIN_USER&&p===ADMIN_PASS)return next();}res.set("WWW-Authenticate","Basic realm=\"GHOST LEGEND Admin\"");return res.status(401).send("Admin authentication required");});
 app.listen(PORT, "0.0.0.0", () => {
   console.log("Server running on port " + PORT);
-});
+});const { requireAuth, requireAdmin } = require("./middleware/auth");
+const profileRoutes = require("./routes/profile");
+
+app.use("/api/profile", profileRoutes);
+app.use("/api/admin", requireAdmin);
+app.use("/api/withdrawals", requireAdmin);
